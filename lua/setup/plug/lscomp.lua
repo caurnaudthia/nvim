@@ -19,7 +19,7 @@ local coqCap = coq.lsp_ensure_capabilities({
 vim.lsp.config('lua_ls', {
   Lua = {
     diagnostics = {
-      globoals = { "vim" },
+      globals = { "vim" },
     },
   },
 })
@@ -29,6 +29,9 @@ vim.lsp.enable('lua_ls')
 vim.lsp.config('bashls', {filetypes = {'sh', 'zsh'}})
 vim.lsp.config('bashls', coqCap)
 vim.lsp.enable('bashls')
+
+vim.lsp.config('rust-analyzer', coqCap)
+vim.lsp.enable('rust-analyzer')
 
 -- customize signs to be something other than just text
 vim.diagnostic.config({

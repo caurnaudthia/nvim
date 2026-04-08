@@ -1,7 +1,6 @@
 local ok, funcs = pcall(require, 'functions.luarc')
 if not ok then print('luarc functions failed to load') end
-return {
-  -- CORE
+return { -- CORE
   {'nvim-lua/plenary.nvim'},
 
   -- THEMES and APPEARANCE

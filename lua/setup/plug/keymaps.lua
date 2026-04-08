@@ -33,7 +33,7 @@ local _, wk = funcs.protectedCall('which-key')
 -- unleaded keybinds
 wk.add({
   concatWKEntry({'-'}, 'Oil', 'open file parent'),
-  concatWKEntry({'<c-`>'}, '<C-\\><C-n>', 'escape terminal', {mode = 't'}, true), 
+  concatWKEntry({'<c-`>'}, '<C-\\><C-n>', 'escape terminal', {mode = 't'}, true),
   concatWKEntry({'s'}, '<Plug>(leap)', 'leap current window', {mode = {'n', 'x', 'o'}}, true),
   {'s', '<Plug>(leap)', desc = 'leap current window', mode = {'n', 'x', 'o'}},
   concatWKEntry({'S'}, '<Plug>(leap-from-window)', 'leap other windows', {mode = {'n', 'x', 'o'}}, true),
@@ -66,7 +66,6 @@ wk.add({
   concatWKEntry({pre, 'r'}, unwrapOil('refresh'), 'refresh Oil'),
   concatWKEntry({pre, 'h'}, unwrapOil('show_help'), 'show Oil help'),
   concatWKEntry({pre, 'H'}, unwrapOil('toggle_hidden'), 'show hidden files'),
-  concatWKEntry({pre, 'p'}, unwrapOil('preview') .. 'preview', 'show Oil preview'),
   concatWKEntry({pre, 'w'}, unwrapOil('close'), 'close Oil and return buffer'),
 
 })
@@ -83,11 +82,24 @@ wk.add({
 pre = LEADER .. 'd'
 wk.add({
   {pre, group = 'diagnostics'},
-  concatWKEntry({pre, 'f'}, 'lua vim.diagnostic.goto_prev()', 'go to previous diagnostic'),
-  concatWKEntry({pre, 'j'}, 'lua vim.diagnostic.goto_next()', 'go to next diagnostic'),
-  concatWKEntry({pre, 'F'}, 'lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})', 'go to previous error'),
-  concatWKEntry({pre, 'J'}, 'lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR}))', 'go to next error'),
+  concatWKEntry({pre, 'f'},  'lua vim.diagnostic.jump({count = -1, float = true})', 'go to previous diagnostic'),
+  concatWKEntry({pre, 'j'},  'lua vim.diagnostic.jump({count =  1, float = true})', 'go to next diagnostic'),
+
+  concatWKEntry({pre, 'F'},  'lua vim.diagnostic.jump({count = -1, float = true, severity = vim.diagnostic.severity.ERROR})', 'go to previous error'),
+  concatWKEntry({pre, 'J'},  'lua vim.diagnostic.jump({count =  1, float = true, severity = vim.diagnostic.severity.ERROR})', 'go to next error'),
+
+  concatWKEntry({pre, 'wf'}, 'lua vim.diagnostic.jump({count = -1, float = true, severity = vim.diagnostic.severity.WARN})', 'go to next warning'),
+  concatWKEntry({pre, 'wj'}, 'lua vim.diagnostic.jump({count =  1, float = true, severity = vim.diagnostic.severity.WARN})', 'go to next warning'),
+
+  concatWKEntry({pre, 'if'}, 'lua vim.diagnostic.jump({count = -1, float = true, severity = vim.diagnostic.severity.INFO})', 'go to next informational diagnostic'),
+  concatWKEntry({pre, 'ij'}, 'lua vim.diagnostic.jump({count =  1, float = true, severity = vim.diagnostic.severity.INFO})', 'go to next informational diagnostic'),
+
+  concatWKEntry({pre, 'hf'}, 'lua vim.diagnostic.jump({count = -1, float = true, severity = vim.diagnostic.severity.HINT})', 'go to next hint'),
+  concatWKEntry({pre, 'hj'}, 'lua vim.diagnostic.jump({count =  1, float = true, severity = vim.diagnostic.severity.HINT})', 'go to next hint'),
+
   concatWKEntry({pre, 's'}, 'Telescope diagnostics', 'search diagnostics'),
+
+  concatWKEntry({pre, 'c'}, 'lua vim.diagnostic.reset(nil, vim.api.nvim_get_current_buf())', 'reset diagnostics'),
 })
 
 -- tab keybinds
@@ -110,10 +122,14 @@ pre = LEADER .. 'l'
 wk.add({
   {pre, group = 'language server actions'},
   concatWKEntry({pre, 'r'}, 'lua vim.lsp.buf.rename()', 'rename'),
+  concatWKEntry({pre, 'R'}, 'lsp stop<cr>'
+    .. '<cmd>lua vim.diagnostic.reset(nil, vim.api.nvim_get_current_buf())<cr>'
+    .. '<cmd>e!', 'force reset LSP'),
   concatWKEntry({pre, 'a'}, 'lua vim.lsp.buf.code_action()', 'code action'),
   concatWKEntry({pre, 'd'}, 'lua vim.diagnostic.open_float()', 'line diagnostics'),
-  concatWKEntry({pre, 'i'}, 'LspInfo', 'LSP info'),
+  concatWKEntry({pre, 'i'}, 'checkhealth vim.lsp', 'LSP info'),
   concatWKEntry({pre, 'c'}, 'COQnow -s', 'start autocomplete'),
+  concatWKEntry({pre, 'C'}, 'LspLogClear', 'clear LSP logs'),
   concatWKEntry({pre, 'f'}, 'lua vim.lsp.buf.format()', 'reformat'),
 })
 

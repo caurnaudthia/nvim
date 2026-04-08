@@ -20,7 +20,7 @@ local options =
   relativenumber = true, -- number lines relatively
   signcolumn = 'yes', -- error column
   cursorline = true, -- highlight cursor line
-  cc = '200', -- column size indicator
+  cc = '80', -- column size indicator
   showtabline = 2, -- always show the tab line
   laststatus = 2, -- always show statusline
 
