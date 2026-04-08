@@ -30,8 +30,8 @@ vim.lsp.config('bashls', {filetypes = {'sh', 'zsh'}})
 vim.lsp.config('bashls', coqCap)
 vim.lsp.enable('bashls')
 
-vim.lsp.config('rust-analyzer', coqCap)
-vim.lsp.enable('rust-analyzer')
+vim.lsp.config('rust_analyzer', coqCap)
+vim.lsp.enable('rust_analyzer')
 
 -- customize signs to be something other than just text
 vim.diagnostic.config({
